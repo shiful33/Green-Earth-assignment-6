@@ -35,13 +35,15 @@ const displayCategory = (categories) => {
 loadCategories();
 
 
+// All Plant with categories API Integration ------
+
 const removeActive = () => {
   const buttons = document.querySelectorAll(".active-button");
-  // console.log(activeButton);
   buttons.forEach((btn) => btn.classList.remove("active"));
 };
 
   const loadAllPlants = () => {
+    manageLoading(true);
      fetch("https://openapi.programming-hero.com/api/plants")
     .then((res) => res.json())
     .then((data) => {
@@ -77,24 +79,94 @@ const displayLevelPlant = (plants) => {
         <div class="w-full md:w-[344px] p-4 bg-white rounded-sm shadow-sm">
               <div>
                 <div><img src="${plant.image}" class="w-full md:w-[311.33px] h-[187px] bg-center mb-3 bg-gray-200 rounded-sm" alt=""></div>
-                <h2 class="text-[20px] font-medium mb-2">${plant.name}</h2>
+                <h2 onclick="loadPlantDetails(${plant.id})" class="text-[20px] font-medium mb-2 cursor-pointer">${plant.name}</h2>
                 <p class="text-[13px] font-normal mb-2">${plant.description}</p>
                 <div class="flex items-center justify-between mb-2">
                     <h3 class="text-[15px] font-normal bg-[#DCFCE7] px-3 py-1 rounded-full">${plant.category}</h3>
                     <h3 class="text-[16px] font-medium">ট${plant.price}</h3>
                 </div>
-                <button class="btn bg-[#15803D] w-full rounded-full text-white text-[16px] font-normal text-center">Add to Cart</button>
+                <button id="cart-button" onclick="my_modal_1.showModal()" class="btn bg-[#15803D] w-full rounded-full text-white text-[16px] font-normal text-center">Add to Cart</button>
               </div>
             </div>
         `;
         plantContainer.append(card);
     });
+    manageLoading(false);
 };
 
 document.addEventListener("DOMContentLoaded", () => {
     loadCategories();
     loadAllPlants();
 });
+
+
+// Tree name on a card opens functionality ------
+
+const loadPlantDetails = async(id) => {
+  const url = `https://openapi.programming-hero.com/api/plant/${id}`;
+  
+  const res = await fetch(url);
+  const details = await res.json();
+  displayPlantDetails(details.plants);
+};
+
+const displayPlantDetails = (plant) => {
+  console.log(plant);
+  const detailsContainer = document.getElementById("details-container");
+  detailsContainer.innerHTML = `
+                <div class="md:w-[320px]">
+                    <h2 onclick="loadPlantDetails(${plant.id})" class="text-[20px] font-semibold mb-2 cursor-pointer">${plant.name}</h2>
+                <div>
+                    <img src="${plant.image}" class="w-full md:w-[311.33px] h-[187px] bg-center mb-3 bg-gray-200 rounded-sm" alt="">
+                </div>
+                
+                <div class="mb-3">
+                    <h3 class="text-[15px] font-normal mb-3"><span class="text-[17px] font-semibold">Category:</span> ${plant.category}</h3>
+                    <h3 class="text-[16px] font-medium"><span class="text-[17px] font-semibold">Price:</span> ট${plant.price}</h3>
+                </div>
+                <p class="text-[13px] font-normal mb-2"><span class="text-[17px] font-semibold">Description:</span> ${plant.description}</p>
+                <div class="modal-action">
+                   <form method="dialog">
+                   <!-- if there is a button in form, it will close the modal -->
+                   <button class="btn">Close</button>
+                   </form>
+                </div>
+              </div>`;
+
+  document.getElementById("plant_details_modal").showModal();
+};
+
+// Loading spinner functionality ------
+
+const manageLoading = (status) => {
+  if (status == true) {
+    document.getElementById("loading").classList.remove("hidden");
+    document.getElementById("plant-container").classList.add("hidden");
+  }
+  else {
+    document.getElementById("plant-container").classList.remove("hidden");
+    document.getElementById("loading").classList.add("hidden");
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Add to cart with alert functionality ------
 
 
 

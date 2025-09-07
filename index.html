@@ -51,6 +51,12 @@
     <!-- Main section start here -->
     <section class="bg-[#F0FDF4] w-full pt-[100px] md:h-auto pb-[80px]">
         <h1 class="text-center text-[36px] font-semibold natural-dark">Choose Your Trees</h1>
+
+    <!-- Page loading section -->
+    <div id="loading" class="flex justify-center mt-[40px] hidden">
+        <span class="loading loading-dots loading-xl"></span>
+    </div>
+
      <div class="md:flex gap-[20px] mt-10 justify-between md:px-[135px]">
         <div class="w-full text-left md:w-2/12 p-[20px]">
             <h2 class="natural-dark text-[24px] font-medium mb-4">Categories</h2>
@@ -66,8 +72,36 @@
      </div>
     </section>
 
-
-
+    <!-- Tree name on a card opens section -->
+    <section>
+        <!-- Open the modal using ID.showModal() method -->
+        <!-- <button class="btn" onclick="my_modal_5.showModal()">open modal</button> -->
+            <dialog id="plant_details_modal" class="modal modal-bottom sm:modal-middle">
+                <div class="modal-box md:w-[360px]">
+                   <div id="details-container">
+            </div>
+            </div>
+                
+            </dialog>
+    </section>
+   
+    <!-- Add to cart alert section -->
+    <section>
+        <!-- Open the modal using ID.showModal() method -->
+        <!-- <button class="btn" onclick="my_modal_1.showModal()">open modal</button> -->
+        <dialog id="my_modal_1" class="modal">
+            <div class="modal-box">
+               <h3 class="text-lg font-bold">Hello!</h3>
+               <p class="py-4">Press ESC key or click the button below to close</p>
+            <div class="modal-action">
+                <form method="dialog">
+                <!-- if there is a button in form, it will close the modal -->
+                <button class="btn">Ok</button>
+                </form>
+            </div>
+            </div>
+        </dialog>
+    </section>
 
 
 
