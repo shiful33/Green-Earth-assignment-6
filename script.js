@@ -12,8 +12,9 @@ const normalize = (s) => (s || "").toString().trim().toLowerCase();
 const loadCategories = () => {
     fetch("https://openapi.programming-hero.com/api/categories")
         .then((res) => res.json())
-        .then((json) => displayCategory(json.categories))
-        .catch(console.error);
+        .then((data) => {
+          displayCategory(data.categories);
+        });
 };
 
 const displayCategory = (categories) => {
@@ -25,14 +26,20 @@ const displayCategory = (categories) => {
         
         const btnDiv = document.createElement("div");
         btnDiv.innerHTML = `
-            <button onclick="loadLevelPlant('${category.category_name}')" class="w-full p-2 text-left rounded-sm cursor-pointer category-btn text-[17px] hover:bg-[#15803D] text-black hover:text-white">${category.category_name}</button>
+            <button id="category-btn-${category.category_name}" onclick="loadLevelPlant('${category.category_name}')" class="w-full active-button p-2 text-left rounded-sm cursor-pointer category-btn text-[17px] hover:bg-[#15803D] text-black hover:text-white">${category.category_name}</button>
         `;
-
         levelContainer.append(btnDiv);
-    }
+    };
 };
 
 loadCategories();
+
+
+const removeActive = () => {
+  const buttons = document.querySelectorAll(".active-button");
+  // console.log(activeButton);
+  buttons.forEach((btn) => btn.classList.remove("active"));
+};
 
   const loadAllPlants = () => {
      fetch("https://openapi.programming-hero.com/api/plants")
@@ -40,12 +47,18 @@ loadCategories();
     .then((data) => {
         state.allPlants = Array.isArray(data.plants) ? data.plants: [];
         displayLevelPlant(state.allPlants.slice(0, 6));
-    })
-    // .catch(console.error);
+    });
+    
   };
 
   window.loadLevelPlant = (category_name) => {
     state.currentCategory = category_name;
+
+    removeActive();
+    const clickBtn = document.getElementById(`category-btn-${category_name}`);
+    if (clickBtn) {
+      clickBtn.classList.add("active");
+    }
 
     const filtered = state.allPlants
     .filter((plant) => normalize(plant.category) === normalize(category_name))
@@ -56,7 +69,6 @@ loadCategories();
 
 const displayLevelPlant = (plants) => {
     const plantContainer = document.getElementById("plant-container");
-
     plantContainer.innerHTML = "";
 
     plants.forEach((plant) => {
@@ -75,7 +87,6 @@ const displayLevelPlant = (plants) => {
               </div>
             </div>
         `;
-
         plantContainer.append(card);
     });
 };
