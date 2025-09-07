@@ -1,23 +1,31 @@
 // All Functionality Start Here ------
-// Categories data ------
+
+const state = {
+    allPlants: [],
+    currentCategory: ""
+};
+
+const normalize = (s) => (s || "").toString().trim().toLowerCase();
+
+// Categories API Integration ------
 
 const loadCategories = () => {
-    fetch("https://openapi.programming-hero.com/api/categories") // Promise of responsive
-        .then((res) => res.json()) // Promise of json data
-        .then((json) => displayCategory(json.categories));
+    fetch("https://openapi.programming-hero.com/api/categories")
+        .then((res) => res.json())
+        .then((json) => displayCategory(json.categories))
+        .catch(console.error);
 };
 
 const displayCategory = (categories) => {
     const levelContainer = document.getElementById("level-container");
 
-    //  levelContainer.innerHTML = " ";
+     levelContainer.innerHTML = "";
 
-    for (let category of categories) {
+    for (const category of categories) {
         
         const btnDiv = document.createElement("div");
-
         btnDiv.innerHTML = `
-            <button class="w-full p-2 text-left rounded-xl cursor-pointer category-btn hover:bg-[#15803D] text-black hover:text-white">${category.category_name}</button>
+            <button onclick="loadLevelPlant('${category.category_name}')" class="w-full p-2 text-left rounded-sm cursor-pointer category-btn text-[17px] hover:bg-[#15803D] text-black hover:text-white">${category.category_name}</button>
         `;
 
         levelContainer.append(btnDiv);
@@ -25,3 +33,59 @@ const displayCategory = (categories) => {
 };
 
 loadCategories();
+
+  const loadAllPlants = () => {
+     fetch("https://openapi.programming-hero.com/api/plants")
+    .then((res) => res.json())
+    .then((data) => {
+        state.allPlants = Array.isArray(data.plants) ? data.plants: [];
+        displayLevelPlant(state.allPlants.slice(0, 6));
+    })
+    // .catch(console.error);
+  };
+
+  window.loadLevelPlant = (category_name) => {
+    state.currentCategory = category_name;
+
+    const filtered = state.allPlants
+    .filter((plant) => normalize(plant.category) === normalize(category_name))
+    .slice(0, 3);
+
+    displayLevelPlant(filtered);
+  };
+
+const displayLevelPlant = (plants) => {
+    const plantContainer = document.getElementById("plant-container");
+
+    plantContainer.innerHTML = "";
+
+    plants.forEach((plant) => {
+        const card = document.createElement("div");
+        card.innerHTML = `
+        <div class="w-full md:w-[344px] p-4 bg-white rounded-sm shadow-sm">
+              <div>
+                <div><img src="${plant.image}" class="w-full md:w-[311.33px] h-[187px] bg-center mb-3 bg-gray-200 rounded-sm" alt=""></div>
+                <h2 class="text-[20px] font-medium mb-2">${plant.name}</h2>
+                <p class="text-[13px] font-normal mb-2">${plant.description}</p>
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-[15px] font-normal bg-[#DCFCE7] px-3 py-1 rounded-full">${plant.category}</h3>
+                    <h3 class="text-[16px] font-medium">ট${plant.price}</h3>
+                </div>
+                <button class="btn bg-[#15803D] w-full rounded-full text-white text-[16px] font-normal text-center">Add to Cart</button>
+              </div>
+            </div>
+        `;
+
+        plantContainer.append(card);
+    });
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadCategories();
+    loadAllPlants();
+});
+
+
+
+
+
