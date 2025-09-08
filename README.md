@@ -84,14 +84,23 @@ https://openapi.programming-hero.com/api/plant/1
 
 
 #### 1) What is the difference between var, let, and const?
+        Ans: The difference between var, let, and const is, var is a function-scoped, reassignment and re-declaration. let is block-scoped, reassignment but not re-declaration. const also block-scoped but const is reassignment, declaration, redeclaration though its contents mutated.
 
-#### 2) What is the difference between map(), forEach(), and filter()? 
+#### 2) What is the difference between map(), forEach(), and filter()?
+        Ans: map() to transform each element in an array and create a new array with the transformed elements.
+
+        forEach() to iterate over each element in an array and perform a side effect (logging to the console, updating a variable outside the loop).
+
+        filter() to create a new array containing only the elements from the original array that satisfy a specific condition.
 
 #### 3) What are arrow functions in ES6?
+        Ans: Arrow function do not have their own arguments object. If you need to access arguments passed to the function, you would typically use rest parameters.
 
 #### 4) How does destructuring assignment work in ES6?
+        Ans: Destructuring assignment in ES6 is a JavaScript expression that allows for unpacking values from arrays or properties from objects into distinct variables. It offer a more concise and readable way to extract data compared to traditional property access.
 
 #### 5) Explain template literals in ES6. How are they different from string concatenation?
+        Ans: Template Literals make your code cleaner, more readable, and more powerful than old-school string concatenation.
 
 ## ⚙️ Functionalities 
 
