@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="h-screen overflow-x-hidden" lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="./style.css">
 
 </head>
-<body>
+<body class="p-0 m-0 overflow-x-hidden">
     <!-- Header/Navbar start here -->
     <header class="md:flex items-center justify-between bg-color px-[135px] py-6">
         <div class="">
@@ -112,7 +112,7 @@
 
     <!-- About the Campaign section -->
     <section class="bg-[#F0FDF4] py-[100px]">
-        <h1 class="text-center text-[32px] font-semibold mb-[40px]">About the Campaign</h1>
+        <h1 class="text-center text-[32px] natural-dark font-semibold mb-[40px]">About the Campaign</h1>
         <div class="md:flex md:mx-[415px] md:gap-[30px] justify-between items-center">
             <div class="md:w-6/12 p-[20px] md:p-0 mb-8 md:mb-0">
                 <img src="./assets/about.png" alt="">
@@ -130,7 +130,7 @@
 
     <!-- Our Impact section -->
     <section class="bg-[#CFF0DC] py-[100px]">
-        <h1 class="text-center text-[32px] font-semibold mb-[40px]">Our Impact</h1>
+        <h1 class="text-center text-[32px] natural-dark font-semibold mb-[40px]">Our Impact</h1>
         <div class="md:flex md:gap-[50px] justify-between md:mx-[135px] p-[20px] md:p-0">
             <div class="bg-white hover:bg-[#97ebb8] hover:shadow-2xl shadow-sm rounded-lg md:w-[516.67px] md:h-[156px] text-center p-[40px] mb-5 md-mb-0">
                 <h2 class="text-[28px] text-[#15803D] font-semibold mb-3">500K+</h2>
@@ -147,7 +147,32 @@
         </div>
     </section>
 
+    <!-- Plant a Tree Today section -->
+    <section class="w-full md:h-[591px] bg-[#166534] py-[100px]">
+        <div>
+            <h1 class="text-center text-[32px] text-white font-semibold mb-[40px]">Plant a Tree Today</h1>
+            <div class="bg-[#15803D] md:w-[650px] md:h-[311px] p-[20px] md:p-[40px] rounded-xl md:mx-[635px] m-[20px] md:m-0">
+                <div class="">
+                    <input type="text" placeholder="Your Name" class="input w-full md:w-[570px] md:h-[48px] mb-[12px]"/>
+                    <input type="email" placeholder="Your Email Address" class="input w-full md:w-[570px] md:h-[48px] mb-[12px]"/>
 
+                    <input type="text" class="input w-full md:w-[570px] md:h-[48px] mb-[12px]" placeholder="Number of Trees" list="browsers"/>
+                <datalist id="browsers" class="w-full md:w-[570px] md:h-[48px] mb-[20px]">
+                    <option value="Number of Trees"></option>
+                    <option value="1 Tree - $5"></option>
+                    <option value="5 Tree - $25"></option>
+                    <option value="10 Tree - $50"></option>
+                </datalist>
+                <button class="btn btn-bg w-full md:w-[570px] md:h-[48px] text-secondary rounded-[99px] border-none text-[16px] font-medium">Donate Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer section -->
+    <section class="bg-[#14532D] h-[72px]">
+        <p class="text-center py-[24px] text-[13px] md:text-[15px] text-white">© 2025 Green Earth. All Rights Reserved By | Shiful Islam</p>
+    </section>
 
     <script src="./script.js"></script>
 </body>
