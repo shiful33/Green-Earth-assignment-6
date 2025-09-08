@@ -77,7 +77,7 @@ const displayLevelPlant = (plants) => {
         card.innerHTML = `
         <div class="your-cart-box w-full md:w-[344px] p-4 bg-white rounded-sm shadow-sm">
               <div>
-                <div><img src="${plant.image}" class="w-full md:w-[311.33px] h-[187px] bg-center mb-3 bg-gray-200 rounded-sm" alt=""></div>
+                <div><img src="${plant.image}" class="w-full md:w-[311.33px] h-[187px] object-cover mb-3 bg-gray-200 rounded-sm" alt=""></div>
                 <h2 onclick="loadPlantDetails(${plant.id})" class="text-[20px] font-medium mb-2 cursor-pointer">${plant.name}</h2>
                 <p class="text-[13px] font-normal mb-2">${plant.description}</p>
                 <div class="flex items-center justify-between mb-2">
