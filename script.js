@@ -19,7 +19,6 @@ const loadCategories = () => {
 
 const displayCategory = (categories) => {
     const levelContainer = document.getElementById("level-container");
-
      levelContainer.innerHTML = "";
 
     for (const category of categories) {
@@ -76,7 +75,7 @@ const displayLevelPlant = (plants) => {
     plants.forEach((plant) => {
         const card = document.createElement("div");
         card.innerHTML = `
-        <div class="w-full md:w-[344px] p-4 bg-white rounded-sm shadow-sm">
+        <div class="your-cart-box w-full md:w-[344px] p-4 bg-white rounded-sm shadow-sm">
               <div>
                 <div><img src="${plant.image}" class="w-full md:w-[311.33px] h-[187px] bg-center mb-3 bg-gray-200 rounded-sm" alt=""></div>
                 <h2 onclick="loadPlantDetails(${plant.id})" class="text-[20px] font-medium mb-2 cursor-pointer">${plant.name}</h2>
@@ -85,7 +84,7 @@ const displayLevelPlant = (plants) => {
                     <h3 class="text-[15px] font-normal bg-[#DCFCE7] px-3 py-1 rounded-full">${plant.category}</h3>
                     <h3 class="text-[16px] font-medium">ট${plant.price}</h3>
                 </div>
-                <button id="cart-button" onclick="my_modal_1.showModal()" class="btn bg-[#15803D] w-full rounded-full text-white text-[16px] font-normal text-center">Add to Cart</button>
+                <button onclick="cart_modal.showModal()" class="cart-button btn bg-[#15803D] w-full rounded-full text-white text-[16px] font-normal text-center" data-id="${plant.id}">Add to Cart</button>
               </div>
             </div>
         `;
@@ -111,7 +110,7 @@ const loadPlantDetails = async(id) => {
 };
 
 const displayPlantDetails = (plant) => {
-  console.log(plant);
+  // console.log(plant);
   const detailsContainer = document.getElementById("details-container");
   detailsContainer.innerHTML = `
                 <div class="md:w-[320px]">
@@ -147,28 +146,94 @@ const manageLoading = (status) => {
     document.getElementById("plant-container").classList.remove("hidden");
     document.getElementById("loading").classList.add("hidden");
   }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+};
 
 
 
 // Add to cart with alert functionality ------
+  
+const cartModal = document.getElementById("cart_modal");
+const cartMessage = document.getElementById("cart-message");
+const cartList = document.getElementById("cart-list");
+const okCart = document.getElementById("ok-cart");
+const cartTotal = document.getElementById("cart-total");
+
+let itemData = null;
+let cart = {};
+
+document.addEventListener("click", (e) => {
+  if (e.target.classList.contains("cart-button")) {
+     
+    const card = e.target.closest(".your-cart-box");
+    const treeName = card.querySelector("h2").textContent.trim();
+    const priceText = card.querySelector("div.flex h3:last-child").textContent.trim();
+    const price = parseInt(priceText.replace("ট", "").replace("ট", "").trim());
+
+    itemData = {name: treeName, price};
+
+    cartMessage.textContent = `${treeName} has been added to cart`;
+
+    // pendingItem = {treeName, price};
+    cartModal.showModal();
+  }
+});
+
+  /* if ( e.target.tagName === "BUTTON" && e.target.textContent.trim() === "OK") {
+    if (pendingItem) {
+      const li = document.createElement("li");
+      li.textContent = `${pendingItem.treeName} - ${pendingItem.price}`;
+      cartList.appendChild(li);
+
+      pendingItem = null;
+    }
+  } */
+
+    okCart.addEventListener("click", () => {
+      if (itemData) {
+        if (cart[itemData.name]) {
+          cart[itemData.name].quantity += 1;
+        }
+        else {
+          cart[itemData.name] = {price: itemData.price, quantity: 1};
+        }
+
+        updateCartUI();
+        itemData = null;
+      }
+    });
+
+        function updateCartUI() {
+          cartList.innerHTML = "";
+          let total = 0;
+
+          Object.entries(cart).forEach(([name, {price, quantity}]) => {
+            const li = document.createElement("li");
+            li.className = "flex justify-between item-center";
+            li.innerHTML = `
+              <span>${name} (${quantity}) - ট${price * quantity}</span>
+              <button class="remove-item text-red-500 font-bold cursor-pointer" data-name="${name}">✖</button>
+            `;
+
+            // li.textContent = `${name} ${quantity} = ট${price * quantity}`;
+            cartList.appendChild(li);
+            total += price * quantity;
+          });
+
+          cartTotal.textContent = `ট ${total}`;
+        }
+
+        cartList.addEventListener("click", (e) => {
+          if (e.target.classList.contains("remove-item")) {
+            const name = e.target.getAttribute("data-name");
+            delete cart[name];
+            updateCartUI();
+          }
+        });
+        
+     
 
 
+  
 
 
 

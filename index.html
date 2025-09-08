@@ -57,17 +57,24 @@
         <span class="loading loading-dots loading-xl"></span>
     </div>
 
+    <!-- All Category -->
      <div class="md:flex gap-[20px] mt-10 justify-between md:px-[135px]">
         <div class="w-full text-left md:w-2/12 p-[20px]">
             <h2 class="natural-dark text-[24px] font-medium mb-4">Categories</h2>
             <div id="level-container">
         </div>
         </div>
+        <!-- All Plant Container -->
         <div id="plant-container" class="w-full gap-5 md:grid-cols-3 md:grid md:w-8/12">
             
         </div>
-        <div class="w-full p-4 bg-white rounded-lg md:w-2/12">
-            <h2 class="natural-dark text-[24px] font-medium mb-4">Your Cart</h2>
+        <!-- Your Cart -->
+        <div class="w-full p-4 bg-white rounded-lg shadow-sm md:w-2/12">
+                <h2 class="natural-dark text-[20px] font-semibold mb-4">Your Cart</h2>
+                
+                <ul id="cart-list" class="space-y-2 text-[15px] text-gray-800 font-semibold"></ul>
+                <hr class="my-2">
+                <p class="font-semibold text-[16px]">Total: <span id="cart-total"> ট 0</span></p>
         </div>
      </div>
     </section>
@@ -87,20 +94,20 @@
    
     <!-- Add to cart alert section -->
     <section>
-        <!-- Open the modal using ID.showModal() method -->
-        <!-- <button class="btn" onclick="my_modal_1.showModal()">open modal</button> -->
-        <dialog id="my_modal_1" class="modal">
-            <div class="modal-box">
-               <h3 class="text-lg font-bold">Hello!</h3>
-               <p class="py-4">Press ESC key or click the button below to close</p>
-            <div class="modal-action">
-                <form method="dialog">
-                <!-- if there is a button in form, it will close the modal -->
-                <button class="btn">Ok</button>
-                </form>
-            </div>
-            </div>
-        </dialog>
+          <dialog id="cart_modal" class="modal">
+              <div class="modal-box bg-[#181212] shadow-sm fixed left-0.5/2 top-5 z-50 md:w-[450px]">
+                 <div class="">
+                 <h3 class="text-lg font-bold text-white cart-title">green-earth-prep says!</h3>
+                 <p id="cart-message" class="py-4 text-white cart-message"> has been add to cart</p>
+                 </div>
+              <div class="modal-action">
+                 <form method="dialog">
+                 <button id="ok-cart" class="btn rounded-3xl">Ok</button>
+                 </form>
+              </div>
+              </div>
+           </dialog>
+
     </section>
 
 
